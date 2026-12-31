@@ -1,0 +1,29 @@
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = make_moons(n_samples=500, noise=0.30, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.30, random_state=42)
+
+depths = range(1, 16)
+train_acc, test_acc = [], []
+
+print("Depth  Train Acc  Test Acc  Gap")
+for d in depths:
+    model = DecisionTreeClassifier(max_depth=d, random_state=42)
+    model.fit(X_train, y_train)
+    tr = model.score(X_train, y_train)
+    te = model.score(X_test, y_test)
+    train_acc.append(tr)
+    test_acc.append(te)
+    print(f"{d:<6} {tr:<10.4f} {te:<9.4f} {tr - te:.4f}")
+
+plt.plot(depths, train_acc, marker="o", label="Training accuracy")
+plt.plot(depths, test_acc, marker="s", label="Testing accuracy")
+plt.xlabel("Tree depth (model complexity)")
+plt.ylabel("Accuracy")
+plt.title("Overfitting Analysis")
+plt.legend()
+plt.show()
