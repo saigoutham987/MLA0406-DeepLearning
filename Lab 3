@@ -1,0 +1,24 @@
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (confusion_matrix, ConfusionMatrixDisplay,
+    accuracy_score, classification_report)
+
+digits = load_digits()          # 10 classes: digits 0 to 9
+X_train, X_test, y_train, y_test = train_test_split(
+    digits.data, digits.target, test_size=0.25, random_state=42,
+    stratify=digits.target)
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+cm = confusion_matrix(y_test, y_pred)
+print("Accuracy:", round(accuracy_score(y_test, y_pred), 4))
+print("\nConfusion Matrix:\n", cm)
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+
+ConfusionMatrixDisplay(cm, display_labels=digits.target_names).plot(cmap="Blues")
+plt.title("Multiclass Confusion Matrix")
+plt.show()
